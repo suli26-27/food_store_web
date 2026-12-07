@@ -1,3 +1,13 @@
+/*
+* File: product-component.ts
+* Author: Erős István
+* Copyright: 2026, Erős István
+* Group: Szoft IIN
+* Date: 2026-12-07
+* Github: https://github.com/erosistvan/
+* Licenc: MIT
+*/
+
 import { Component, inject, signal } from '@angular/core';
 import { ProductService } from '../shared/product-service';
 

@@ -2,3 +2,7 @@
     background-color: aliceblue;
     border-color: lightblue;
 }
+
+.custommodal {
+    display: block;
+}

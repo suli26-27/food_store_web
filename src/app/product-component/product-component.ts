@@ -10,16 +10,28 @@
 
 import { Component, inject, signal } from '@angular/core';
 import { ProductService } from '../shared/product-service';
+import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 
 @Component({
-  imports: [],
+  imports: [ReactiveFormsModule],
   selector: 'app-product-component',
   styleUrl: './product-component.css',
   templateUrl: './product-component.html',
 })
 export class ProductComponent {
   productService = inject(ProductService)
+  builder = inject(FormBuilder)
   productList = signal<any[]>([])
+  isAddMode = true
+
+  isShowModal = false
+  productForm = this.builder.group({
+    id: [''],
+    name: [''],
+    description: [''],
+    price: [''],
+    unit: ['']
+  })
 
   ngOnInit() {
     this.getProducts()
@@ -35,5 +47,33 @@ export class ProductComponent {
       },
     })
   }
-  createProduct() {}
+  startAddProduct() {
+    this.isShowModal = true
+  }
+  closeModal() {
+    this.isShowModal = false
+  }
+  save() {
+    console.log('Mentés...')
+    this.createProduct()
+  }
+  createProduct() {
+    const newProduct = {
+      name: this.productForm.value.name,
+      description: this.productForm.value.description,
+      price: this.productForm.value.price,
+      unit: this.productForm.value.unit,
+    }
+    this.productService.create(newProduct).subscribe({
+      next: (res) => {
+        console.log(res)
+        this.getProducts()
+        this.closeModal()
+        this.productForm.reset()
+      },
+      error: (err) => {
+        console.error(err)
+      },
+    })
+  }
 }
